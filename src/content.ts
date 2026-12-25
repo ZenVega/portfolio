@@ -13,6 +13,8 @@ import goat1Img from './assets/projects/goat1.webp'
 import goat2Img from './assets/projects/goat2.webp'
 import goat3Img from './assets/projects/goat3.webp'
 import goat4Img from './assets/projects/goat4.webp'
+import goat5Img from './assets/projects/goat5.webp'
+import goatThumbImg from './assets/projects/goat-thumb.webp'
 import holyHabitsImg from './assets/projects/holyhabits.webp'
 import makeYourOwnRingImg from './assets/projects/makeyourownring.webp'
 import oshopWorkshopImg from './assets/projects/oshop-workshop.webp'
@@ -185,13 +187,22 @@ export const hardwareProjects: Project[] = [
     title: 'macro_GOAT',
     slug: 'macro-goat',
     description:
-      'The successor to the Disarray Desnarler: a custom macropad built around an RP2040-Zero with a 16-LED WS2812B array, hot-swap switches, and up to four optional EC11 rotary encoders.',
+      'The successor to the Disarray Desnarler: a custom macropad built around an RP2040-Zero with a 16-LED WS2812B array, hot-swap switches, and up to four optional EC11 rotary encoders. Configurable with VIA, with a prototyping area for your own hardware peripherals, and blinkier than ever.',
     details: [
       'The macro_GOAT is the successor to the Disarray Desnarler: a custom macropad built around an RP2040-Zero with a 16-LED WS2812B array, hot-swap switches, and up to four optional EC11 rotary encoders.',
+      'You can configure it with VIA, and a prototyping area on the board leaves room to add your own hardware peripherals. It is also blinkier than ever.',
       'The hardware is fully published: KiCad project, gerbers, an SMD stencil and the bill of materials. The board started out under the name chaos_array, which the KiCad files still carry.',
       'The firmware is a QMK keymap that lives in the same repository as the Disarray Desnarler keymap, and the docs include a guide for flashing it. I also ran a macro_GOAT workshop at the OSHOP conference 2026.',
     ],
+    thumbnail: {
+      src: goatThumbImg,
+      alt: 'A macro_GOAT with four black rotary encoders and clear pink and blue keycaps, its LED grid glowing blue and purple, plugged in over USB-C on a dark wooden table.',
+    },
     images: [
+      {
+        src: goat5Img,
+        alt: 'A macro_GOAT with four black rotary encoders and clear pink and blue keycaps, its LED grid glowing blue and purple, plugged in over USB-C on a dark wooden table.',
+      },
       {
         src: goat1Img,
         alt: 'A bare black macro_GOAT circuit board with a 4×4 LED grid, a prototyping area, eight switch footprints and an RP2040-Zero soldered on.',
