@@ -197,13 +197,12 @@ export const hardwareProjects: Project[] = [
     title: "UV'ill be toast",
     slug: 'uv-ill-be-toast',
     description:
-      'A toast-shaped PCB badge that measures UV radiation and tells you how burnt you are about to get. Hold the button and eight LEDs light up behind increasingly charred slices of bread. Fully analog: no microcontroller, no firmware.',
+      'This little lifesaver measures UV radiation and tells you how burnt you are about to get if you don\'t take measures. Point it at the sky, press the button and up to eight LEDs light up. The scale is roughly equivalent to the UV index. Fully analog: no microcontroller, no firmware.',
     details: [
-      'A toast-shaped PCB badge that measures UV radiation and tells you how burnt you are about to get. Press and hold the button, and a column of eight LEDs lights up behind increasingly charred slices of bread, launched by a toaster in sunglasses.',
-      'The scale runs from Warmed Bread and Lightly Golden via Butter Melter, Over-Toasted, Charcoal Dusting and Smoke Alarm up to Forgotten Bagel and, finally, Pompeii. It is for fun, so please don\'t rely on it for sun safety.',
+      'This little lifesaver measures UV radiation and tells you how burnt you are about to get if you don\'t take measures. Point it at the sky, press the button and up to eight LEDs light up. The scale is roughly equivalent to the UV index. Fully analog: no microcontroller, no firmware.',
+      'It is for fun, so please also check the weather app you trust.',
       'The badge is fully analog: no microcontroller, no firmware. A GUVA-S12SD UV photodiode feeds a transimpedance amplifier, and two LM339 quad comparators check that signal against eight thresholds from a resistor ladder, one per LED. Two trimmers calibrate the bottom and the top of the scale.',
       'Power comes from two AAA batteries, boosted to 5 V. The button sits in series with the battery, so the badge only draws power while you press it. The sensor is on the back, so the back has to face the sun while measuring.',
-      'An earlier build ran on a coin cell, until its boost converter failed. The troubleshooting notes are in the repository, along with the KiCad project, gerbers, bill of materials and artwork, all open source under the MIT license.',
     ],
     thumbnail: {
       src: uvToastThumbImg,
