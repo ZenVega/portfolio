@@ -43,9 +43,19 @@ export function ProjectPage({ project, kind }: Props) {
       </section>
 
       <section className="project-body">
-        {project.images && (
+        {(project.images || project.video) && (
           <div className="project-images">
-            <Lightbox photos={project.images} />
+            {project.images && <Lightbox photos={project.images} />}
+            {project.video && (
+              <video
+                src={project.video.src}
+                poster={project.video.poster}
+                aria-label={project.video.label}
+                controls
+                playsInline
+                preload="none"
+              />
+            )}
           </div>
         )}
         {(project.details ?? (project.description ? [project.description] : [])).map((paragraph) => (

@@ -687,7 +687,8 @@ section:not(.hero) > h2 {
   margin-bottom: 2rem;
 }
 
-.project-images img {
+.project-images img,
+.project-images video {
   display: block;
   width: 100%;
   height: auto;

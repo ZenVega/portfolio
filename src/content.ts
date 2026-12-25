@@ -14,6 +14,8 @@ import goat2Img from './assets/projects/goat2.webp'
 import goat3Img from './assets/projects/goat3.webp'
 import goat4Img from './assets/projects/goat4.webp'
 import goat5Img from './assets/projects/goat5.webp'
+import goatDemoPoster from './assets/projects/goat-demo-poster.webp'
+import goatDemoVideo from './assets/projects/goat-demo.mp4'
 import goatThumbImg from './assets/projects/goat-thumb.webp'
 import holyHabitsImg from './assets/projects/holyhabits.webp'
 import makeYourOwnRingImg from './assets/projects/makeyourownring.webp'
@@ -27,6 +29,12 @@ import platesThumbImg from './assets/projects/plates-thumb.webp'
 import roboRobertaImg from './assets/projects/robo-roberta.webp'
 import tvPanelImg from './assets/projects/tvpanel.webp'
 import unterDerHandImg from './assets/projects/unterderhand.webp'
+import uvToast1Img from './assets/projects/uv-toast-1.webp'
+import uvToast2Img from './assets/projects/uv-toast-2.webp'
+import uvToast3Img from './assets/projects/uv-toast-3.webp'
+import uvToastDemoPoster from './assets/projects/uv-toast-demo-poster.webp'
+import uvToastDemoVideo from './assets/projects/uv-toast-demo.mp4'
+import uvToastThumbImg from './assets/projects/uv-toast-thumb.webp'
 
 // kind picks the color, size the weight in the skills mix
 export type Skill = {
@@ -45,6 +53,8 @@ export type Project = {
   slug?: string
   details?: string[]
   images?: { src: string; alt: string }[]
+  // Shown after the images on the project page
+  video?: { src: string; poster: string; label: string }
   // Cover for the project tile; defaults to the first image
   thumbnail?: { src: string; alt: string }
 }
@@ -184,6 +194,44 @@ export const webProjects: Project[] = [
 
 export const hardwareProjects: Project[] = [
   {
+    title: "UV'ill be toast",
+    slug: 'uv-ill-be-toast',
+    description:
+      'A toast-shaped PCB badge that measures UV radiation and tells you how burnt you are about to get. Hold the button and eight LEDs light up behind increasingly charred slices of bread. Fully analog: no microcontroller, no firmware.',
+    details: [
+      'A toast-shaped PCB badge that measures UV radiation and tells you how burnt you are about to get. Press and hold the button, and a column of eight LEDs lights up behind increasingly charred slices of bread, launched by a toaster in sunglasses.',
+      'The scale runs from Warmed Bread and Lightly Golden via Butter Melter, Over-Toasted, Charcoal Dusting and Smoke Alarm up to Forgotten Bagel and, finally, Pompeii. It is for fun, so please don\'t rely on it for sun safety.',
+      'The badge is fully analog: no microcontroller, no firmware. A GUVA-S12SD UV photodiode feeds a transimpedance amplifier, and two LM339 quad comparators check that signal against eight thresholds from a resistor ladder, one per LED. Two trimmers calibrate the bottom and the top of the scale.',
+      'Power comes from two AAA batteries, boosted to 5 V. The button sits in series with the battery, so the badge only draws power while you press it. The sensor is on the back, so the back has to face the sun while measuring.',
+      'An earlier build ran on a coin cell, until its boost converter failed. The troubleshooting notes are in the repository, along with the KiCad project, gerbers, bill of materials and artwork, all open source under the MIT license.',
+    ],
+    thumbnail: {
+      src: uvToastThumbImg,
+      alt: 'Five unpopulated toast-shaped badges fanned out on a terrazzo surface, showing a toaster in sunglasses launching labelled slices of toast.',
+    },
+    images: [
+      {
+        src: uvToast2Img,
+        alt: "A black and copper toast-shaped circuit board, lettered UV'ill be toast!, in a holographic zip bag on a wooden floor.",
+      },
+      {
+        src: uvToast1Img,
+        alt: 'Five unpopulated toast-shaped badges fanned out on a terrazzo surface, showing a toaster in sunglasses launching labelled slices of toast.',
+      },
+      {
+        src: uvToast3Img,
+        alt: 'The back of an assembled badge with its soldered components, white line artwork of a sun and circuit traces, and a holder with two green AAA batteries.',
+      },
+    ],
+    video: {
+      src: uvToastDemoVideo,
+      poster: uvToastDemoPoster,
+      label: 'Demo: the badge held up to the camera while its slices of toast light up from the bottom to the top.',
+    },
+    tags: ['analog', 'UV sensor', 'LM339', 'KiCad'],
+    links: [{ label: 'GitHub', href: 'https://github.com/ZenVega/UV_badge' }],
+  },
+  {
     title: 'macro_GOAT',
     slug: 'macro-goat',
     description:
@@ -220,6 +268,11 @@ export const hardwareProjects: Project[] = [
         alt: 'A macro_GOAT with eight purple keycaps and all sixteen LEDs lit red, plugged in over USB-C on an orange surface.',
       },
     ],
+    video: {
+      src: goatDemoVideo,
+      poster: goatDemoPoster,
+      label: 'Demo: a macro_GOAT on a laptop keyboard running a green matrix rain animation on its LEDs, with purple light trails when keys are pressed.',
+    },
     tags: ['RP2040', 'QMK', 'WS2812B', 'KiCad'],
     links: [
       {
